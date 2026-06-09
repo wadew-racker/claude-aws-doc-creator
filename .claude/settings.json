@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit(/.claude/skills/funding-proposal-document/**)",
+      "Bash(mv /Users/wade.weirman/Projects/Cline/claude-aws-doc-creator/.claude/skills/run-funding-proposal /Users/wade.weirman/Projects/Cline/claude-aws-doc-creator/.claude/skills/create-funding-proposal)",
+      "Edit(/.claude/skills/create-funding-proposal/**)",
+      "Bash(git init *)",
+      "Bash(gh repo *)",
+      "Bash(git remote *)",
+      "Bash(git add *)",
+      "Bash(git rm *)",
+      "Bash(git commit -m ' *)"
+    ],
+    "additionalDirectories": [
+      "/Users/wade.weirman/Projects/Cline/claude-aws-doc-creator/.claude/skills/run-funding-proposal"
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+// ========================================
+// Layer 1: User Interface (On-Premises)
+// ========================================
+group OnPremises [icon: cloud-generic] {
+  External [icon: monitor, label: "External\nSystems"]
+  CommC [icon: monitor, label: "CommC\nMonitoring UI"]
+  CCL [icon: monitor, label: "CCL\nOrigination UI"]
+}
+
+// ========================================
+// Layer 2: API & Integration Gateway
+// ========================================
+group APILayer [icon: aws-api-gateway] {
+  APIGateway [icon: aws-api-gateway, label: "API Gateway\n(Private)"]
+  DaaSAPI [icon: aws-api-gateway, label: "DaaS API\n(External)"]
+  CommCAPI [icon: aws-api-gateway, label: "CommC API\n(External)"]
+}
+
+// ========================================
+// Layer 3: Orchestration & Event Management
+// ========================================
+group Orchestration [icon: aws-step-functions] {
+  StepFunctions [icon: aws-step-functions, label: "Step Functions\nWorkflows"]
+  EventBridge [icon: aws-eventbridge, label: "EventBridge\nEvent Router"]
+  SNS [icon: aws-sns, label: "SNS\nNotifications"]
+}
+
+// ========================================
+// Layer 4: Compute & Multi-Agent System
+// ========================================
+group Compute [icon: aws-ecs, color: purple] {
+  ECSGeneral [icon: aws-ecs, label: "ECS Tasks\nGeneral"]
+  AIAgents [icon: aws-ecs, label: "AI Agents\n(8 Specialized)"]
+}
+
+// ========================================
+// Layer 5: AI/ML Services
+// ========================================
+group AIML [icon: aws-bedrock, color: orange] {
+  Bedrock [icon: aws-bedrock, label: "Bedrock\nClaude 4.5"]
+  Textract [icon: aws-textract, label: "Textract\nOCR"]
+  OpenSearch [icon: aws-opensearch, label: "OpenSearch\nServerless"]
+}
+
+// ========================================
+// Layer 6: Data & Storage
+// ========================================
+group DataStorage [icon: aws-s3] {
+  S3 [icon: aws-s3, label: "S3\nDocuments"]
+  DynamoDB [icon: aws-dynamodb, label: "DynamoDB\nMetadata"]
+  Aurora [icon: aws-aurora, label: "Aurora\nPostgreSQL"]
+  ElastiCache [icon: aws-elasticache, label: "ElastiCache\nServerless"]
+}
+
+// ========================================
+// Layer 7: Security Services
+// ========================================
+group Security [icon: aws-secrets-manager] {
+  SecretsManager [icon: aws-secrets-manager, label: "Secrets\nManager"]
+  ParameterStore [icon: aws-systems-manager, label: "Parameter\nStore"]
+}
+
+// ========================================
+// Layer 8: Monitoring
+// ========================================
+group Monitoring [icon: aws-cloudwatch] {
+  CloudWatch [icon: aws-cloudwatch, label: "CloudWatch\n& X-Ray"]
+}
+
+// ========================================
+// CONSOLIDATED CONNECTIONS
+// ========================================
+
+// External Systems & S3
+External > S3: F1-1
+S3 > EventBridge: F1-2
+
+// EventBridge Orchestration
+EventBridge > AIAgents: F1-3,9,10 | F2-1
+EventBridge > StepFunctions: F1-10 | F2-1
+
+// Step Functions Orchestration
+StepFunctions <> ECSGeneral: F1-11,19 | F2-3,4,7,16,18,20,28 | F3-7,30,34,49
+StepFunctions <> AIAgents: F1-15 | F3-8,15,20,25
+StepFunctions > CloudWatch: F1-22 | F2-30 | F3-59
+
+// AI Agents <> Bedrock (Primary AI Processing)
+AIAgents <> Bedrock: F1-6,7,17,18 | F2-14,15,21,22 | F3-13,14,18,19,23,24,27,28,36,37
+
+// AI Agents <> Textract (Document OCR)
+AIAgents <> Textract: F1-4,5,12,13 | F2-12,13
+
+// AI Agents <> OpenSearch (Semantic Search)
+AIAgents <> OpenSearch: F3-10,11
+
+// AI Agents <> S3 (Document Storage)
+AIAgents <> S3: F1-14,16 | F2-8,11 | F3-12,26
+
+// ECS/Agents <> DynamoDB (Metadata & Cache)
+ECSGeneral > DynamoDB: F1-8,19a | F2-2,5 | F3-5,32,43,55
+AIAgents > DynamoDB: F1-8
+
+// ECS/Agents <> Aurora (Relational Data)
+ECSGeneral > Aurora: F1-19b | F2-25,28a | F3-54
+AIAgents <> Aurora: F3-16,17,22
+
+// ECS/Agents <> ElastiCache (Caching)
+ECSGeneral <> ElastiCache: F2-6 | F3-33,56
+
+// ECS <> Security Services
+ECSGeneral <> SecretsManager: F2-9 | F3-50
+ECSGeneral > ParameterStore: F3-40
+
+// API Gateway Interactions
+CCL <> APIGateway: F3-1,6,42,44,46
+APIGateway <> ECSGeneral: F3-3,6,43,44,47
+
+// External API Calls
+ECSGeneral > DaaSAPI: F2-10
+ECSGeneral <> CommCAPI: F1-19c | F2-23,24,28b | F3-52,53
+
+// ECS <> CCL (Webhooks & Updates)
+ECSGeneral > CCL: F3-41
+
+// SNS Notifications
+ECSGeneral > SNS: F1-20 | F2-26,28c | F3-57
+SNS > External: F1-21 | F2-27 | F3-58
+
+// ========================================
+// FLOW SUMMARIES
+// ========================================
+
+note "FLOW 1: FA Digitization\n\n• Steps: 22 total\n• Duration: ~3 min\n• Trigger: Document upload\n• Key Agents: Doc Classifier,\n  Covenant Extractor\n• Outcome: Digitized covenants\n  stored in Aurora" as flow1_summary
+
+note "FLOW 2: Monitoring\n\n• Steps: 30 total\n• Duration: ~45 min (3K schedules)\n• Trigger: Quarterly cron\n• Key Agents: Financial Analyzer,\n  Breach Classifier\n• Outcome: Compliance results &\n  breach alerts" as flow2_summary
+
+note "FLOW 3: Generation\n\n• Steps: 59 total (8 phases)\n• Duration: 4-32 min\n• Trigger: User request\n• Key Agents: Policy, Structure,\n  Threshold, Language, Quality\n• Outcome: Generated covenant\n  package + human approval" as flow3_summary
+
+flow1_summary -- S3
+flow2_summary -- EventBridge
+flow3_summary -- CCL
+
+note "8 AI Agents:\n1. Document Classifier\n2. Covenant Extractor\n3. Financial Analyzer\n4. Policy Analyzer\n5. Structure Generator\n6. Threshold Calculator\n7. Language Generator\n8. Quality Validator" as agents_list
+
+agents_list -- AIAgents
+
+// ========================================
+// KEY METRICS
+// ========================================
+
+note "Architecture Metrics:\n\n• Total Components: 15\n• Total Flows: 3\n• Total Steps: 111\n• Consolidated Lines: ~35\n  (vs 104 in detailed version)\n\n• All interactions traceable\n  to project_HL_flow.md" as metrics
+
+metrics -- CloudWatch

@@ -1,0 +1,9 @@
+# Executive Summary
+
+Loan covenants are contractual obligations in lending agreements that require borrowers to maintain specific financial metrics or operational conditions (such as minimum debt service coverage ratios, maximum loan-to-value ratios, or interest coverage thresholds) to protect lenders and ensure loan performance.
+
+Business Lending operations at Commonwealth Bank of Australia (CBA) currently face operational challenges in covenant management. The manual processing of quarterly covenant monitoring schedules consumes substantial analyst resources, while the establishment of covenants for loan applications involves time-intensive rework and delays in credit decisions. Facility Agreement (FA) contracts require extensive manual data entry to extract covenant terms, and covenant setting relies heavily on manual interpretation of credit policies, leading to inconsistencies and extended approval cycles.
+
+This POC will demonstrate how covenant management can be improved through Generative AI in two parallel tracks. Track 1 focuses on FA Contract Digitization and Covenant Monitoring, automating the extraction of covenant terms from legal documents and the ongoing monitoring of covenant schedules on a more regular basis (monthly rather than quarterly). Track 2 addresses Policy-Driven Covenant Generation, automating the creation of covenant recommendations based on credit policies for loan origination workflows.
+
+CBA estimates that bringing this initiative through to production will result in 30 FTE capacity savings annually. The solution aims to achieve greater than 95% accuracy in covenant extraction from FA contracts, and 100% breach detection recall ensuring no compliance issues are missed. The Policy-Driven Generation capability will reduce covenant establishment rework by 50% and improve time to decision for loan origination by 30%. 

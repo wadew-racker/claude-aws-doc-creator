@@ -1,0 +1,41 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# Input/output (user-specific content)
+input/
+output/
+
+# Scratch
+scratch/
+
+# Logs
+*.log
+
+# Include .claude folder (override any broad dot-folder rules)
+!.claude/
+!.claude/**
+
+# Exclude local Claude settings (user-specific paths/permissions)
+.claude/settings.local.json
